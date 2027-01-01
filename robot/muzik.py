@@ -37,6 +37,16 @@ def _ortam(sahne, n, r):
         z = 0.6 + 0.4 * np.sin(2 * np.pi * t / 9)
         return np.stack([f(g(), 180, 620) * 0.035 * z, f(g(), 180, 620) * 0.035 * z])
     y = np.stack([f(g(), 90, 500), f(g(), 90, 500)]) * 0.012
+    if sahne == 'istasyon':  # uzaktan geçen tren: uğultu ve ray tıkırtısı (video.Istasyon ile aynı süre)
+        a, b = 2.2, 2.2 + (3240 + 1080) / 520; z = np.clip((t - a + .8) / 2.4, 0, 1) * np.clip((b + 1.2 - t) / 2.6, 0, 1); z = z * z * (3 - 2 * z); sag = np.clip((t - a) / (b - a), 0, 1)
+        u = f(g(), 60, 420) * z * .10; y += np.stack([u * np.sqrt(.25 + .5 * sag), u * np.sqrt(.75 - .5 * sag)]); s = a
+        while s < min(b, n / SR - .4):
+            for ek in (0, .17):
+                i = int((s + ek) * SR); m = 3200; e = np.arange(m) / SR
+                v = (np.sin(2 * np.pi * 170 * e) + .5 * r.normal(0, 1, m) * np.exp(-e * 220)) * np.exp(-e * 70) * .05 * z[i]
+                y[:, i:i + m] += v
+            s += .775
+        return y
     if sahne == 'masa':  # duvar saati
         for j, s in enumerate(np.arange(0.4, n / SR - 0.1, 1.0)):
             i = int(s * SR); m = 1300; e = np.arange(m) / SR

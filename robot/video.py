@@ -161,7 +161,35 @@ class Deniz:
         isik_ekle(k, (255, 190, 100), s.pr * (.55 + .06 * math.sin(t * 6)), int(lx) - 150, int(ly) - 150)
         q = cv2.warpAffine(s.kay, M, (W, H), flags=cv2.INTER_LINEAR)[1200:1650]; ustune(k, q[..., :3], q[..., 3].astype(np.float32) / 255, 0, 1200)
         return k
-SAHNELER = dict(pencereler=Pencereler, masa=Masa, cam=Cam, bank=Bank, deniz=Deniz)
+class Istasyon:
+    odak = (520, 1500); yakin = 0.07; HIZ = 520; GIRIS = 2.2
+    def __init__(s, r, sure, kapanis):
+        s.arka = oku('istasyon_arka')[..., :3]; o = oku('istasyon_on'); s.on = o[..., :3]; s.oa = o[..., 3].astype(np.float32) / 255
+        q = oku('istasyon_tren').astype(np.float32); q[..., :3] *= q[..., 3:] / 255  # hareket bulanıklığı için ön çarpım
+        q = cv2.blur(q, (15, 1)); s.ta = q[..., 3] / 255; s.trgb = q[..., :3] / np.maximum(s.ta[..., None], 1e-3)
+        s.pr = parilti(7); s.hale = parilti(380); s.sut = (np.exp(-((np.arange(300) - 30) / 110.) ** 2)[:, None] * np.ones((1, W))).astype(np.float32)
+        s.yil = [(int(r.integers(30, 1050)), int(r.integers(30, 820)), r.uniform(.5, 1.6), r.uniform(0, 6)) for _ in range(28)]
+        s.dk = int(r.integers(5, 55)); s.sa = int(r.integers(0, 12))
+        s.toz = [(float(r.uniform(700, 1050)), float(r.uniform(900, 1500)), float(r.uniform(.4, 1)), float(r.uniform(0, 6))) for _ in range(26)]
+    def ciz(s, t):
+        k = s.arka.copy()
+        for x, y, h, f in s.yil: isik_ekle(k, (230, 236, 240), s.pr * (.3 + .35 * math.sin(t * h * 2 + f)), x, y)
+        bas = int(W - s.HIZ * (t - s.GIRIS)); gen = s.ta.shape[1]; var = -gen < bas < W
+        if var: ustune(k, s.trgb, s.ta, bas, 1168 + int(round(1.2 * math.sin(t * 23))))
+        ustune(k, s.on, s.oa)
+        if var:  # geçen pencerelerin perona vuran ışığı
+            x = np.arange(W) - bas; ic = ((x > 0) & (x < gen)).astype(np.float32); d = cv2.blur((ic * (.55 + .45 * np.sin(x / 88 * 2 * np.pi)))[None].astype(np.float32), (41, 1))
+            isik_ekle(k, (255, 200, 120), s.sut * d * .30, 0, 1462)
+        for uz, kal, ac in ((34, 9, (s.sa + s.dk / 60) * 30), (52, 6, (s.dk + t / 60) * 6), (56, 3, math.floor(t) * 6 + 6 * yum((t % 1) * 9))):
+            a = math.radians(ac); c = (168, 48, 40) if kal == 3 else (34, 34, 36)
+            cv2.line(k, (int(190 - math.sin(a) * 10), int(960 + math.cos(a) * 10)), (int(190 + math.sin(a) * uz), int(960 - math.cos(a) * uz)), c, kal, cv2.LINE_AA)
+        cv2.circle(k, (190, 960), 7, (34, 34, 36), -1, cv2.LINE_AA)
+        isik_ekle(k, (255, 205, 130), s.hale * (.13 + .015 * math.sin(t * 2.3) + .01 * math.sin(t * 8.1)), 876 - 380, 930 - 380)
+        for x, y, z, f in s.toz:
+            xx = x + 22 * math.sin(t * .4 * z + f); yy = y - (t * 9 * z) % 200; g = max(0, 1 - math.hypot(xx - 876, yy - 990) / 330)
+            isik_ekle(k, (255, 232, 190), s.pr * g * .6, int(xx), int(yy))
+        return k
+SAHNELER = dict(istasyon=Istasyon, pencereler=Pencereler, masa=Masa, cam=Cam, bank=Bank, deniz=Deniz)
 
 # ------------------------------------------------------------------ yazı
 def kir(metin, font, gen):
