@@ -8,7 +8,7 @@ on:
       tur:
         description: Ne yapılsın?
         type: choice
-        options: [deneme, hemen paylas]
+        options: [deneme, baglanti kontrol, hemen paylas]
         default: deneme
 permissions:
   contents: write
@@ -32,6 +32,7 @@ jobs:
         run: |
           case "$TUR" in
             deneme) python -m robot.paylas --deneme ;;
+            "baglanti kontrol") python -m robot.paylas --baglanti ;;
             "hemen paylas") python -m robot.paylas --hemen ;;
             *) python -m robot.paylas ;;
           esac
