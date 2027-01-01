@@ -1,0 +1,109 @@
+{
+ "pencereler": [
+  {
+   "x": 170,
+   "y": 1062,
+   "ana": false,
+   "soguk": true
+  },
+  {
+   "x": 316,
+   "y": 1062,
+   "ana": false,
+   "soguk": false
+  },
+  {
+   "x": 462,
+   "y": 1062,
+   "ana": false,
+   "soguk": false
+  },
+  {
+   "x": 170,
+   "y": 1220,
+   "ana": false,
+   "soguk": false
+  },
+  {
+   "x": 462,
+   "y": 1220,
+   "ana": true,
+   "soguk": false
+  },
+  {
+   "x": 608,
+   "y": 1220,
+   "ana": false,
+   "soguk": false
+  },
+  {
+   "x": 754,
+   "y": 1220,
+   "ana": false,
+   "soguk": false
+  },
+  {
+   "x": 608,
+   "y": 1378,
+   "ana": false,
+   "soguk": true
+  },
+  {
+   "x": 754,
+   "y": 1536,
+   "ana": false,
+   "soguk": true
+  },
+  {
+   "x": 170,
+   "y": 1694,
+   "ana": false,
+   "soguk": false
+  },
+  {
+   "x": 170,
+   "y": 1852,
+   "ana": false,
+   "soguk": true
+  },
+  {
+   "x": 754,
+   "y": 1852,
+   "ana": false,
+   "soguk": false
+  }
+ ],
+ "masa": {
+  "buhar": [
+   330,
+   1432,
+   1.0
+  ]
+ },
+ "cam": {
+  "kuyruk": [
+   420,
+   1604
+  ]
+ },
+ "bank": {
+  "lamba": [
+   806,
+   890
+  ]
+ },
+ "deniz": {
+  "ay": [
+   690,
+   985
+  ],
+  "kayik": [
+   400,
+   1470
+  ],
+  "fener": [
+   148,
+   -80
+  ]
+ }
+}

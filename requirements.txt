@@ -1,0 +1,7 @@
+numpy
+scipy
+pillow
+opencv-python-headless
+imageio-ffmpeg
+requests
+cryptography
